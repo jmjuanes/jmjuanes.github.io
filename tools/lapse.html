@@ -1,12 +1,12 @@
 
 <!doctype html>
-<html lang="en" style="overscroll-behavior-x:none;" class="height-full">
+<html lang="en" style="overscroll-behavior-x:none;" class="height-full polar-light">
 <head>
     <!--
         josemi.xyz v0.0.0
         Repository: https://github.com/jmjuanes/josemi
-        Latest commit: 77e0b2aaa3419588b202938991ce91065e72fb41
-        Build date: Wednesday, November 25, 2026 at 8:55:34 PM GMT+1
+        Latest commit: f6543ce4f9746992f06abfeed1ef88e5f0fa7f47
+        Build date: Wednesday, December 23, 2026 at 4:27:55 PM GMT+1
     -->
     <meta charSet="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, user-scalable=no">
@@ -24,117 +24,160 @@
     <link rel="stylesheet" href="/vendor/highlight.css">
     <link rel="stylesheet" href="/vendor/low.css">
     <link rel="stylesheet" href="/css/polar.css">
+    <link rel="stylesheet" href="/css/solar.css">
     <link rel="stylesheet" href="/css/theme.css">
     <link rel="stylesheet" href="/css/utilities.css">
     <link rel="stylesheet" href="/css/aurora.css">
     <title>Lapse - josemi</title>
 </head>
 
-<body class="bg-background text-foreground font-body flex flex-col items-start">
-    <header class="w-full py-6">
-    <div class="mx-auto w-full max-w-4xl px-6">
-    
-        <div class="flex justify-between">
-            <div class="flex shrink-0 items-center">
-                <div class="flex gap-1 text-xl">
-                    <a href="/" class="font-medium text-current">josemi</a>
-                    
-                </div>
+<body class="bg-background text-foreground font-body">
+    <style>
+        /* sidebar collapsed: hide it */
+        html[data-sidebar="closed"] .tools-sidebar { display: none; }
+        .tools-sidebar-overlay { display: none; }
+        /* small screens: the sidebar is displayed on top of the content */
+        @media (max-width: 767px) {
+            .tools-sidebar { position: fixed; top: 0; left: 0; bottom: 0; z-index: 50; }
+            html[data-sidebar="open"] .tools-sidebar-overlay { display: block; }
+        }
+    </style>
+    <script>
+        // restore the state of the sidebar before rendering it, to prevent flickering
+        // on small screens the sidebar always starts closed
+        (() => {
+            let state = "open";
+            try {
+                state = localStorage.getItem("tools:sidebar") || "open";
+            } catch (error) {}
+            const isSmall = window.matchMedia("(max-width: 767px)").matches;
+            document.documentElement.dataset.sidebar = isSmall ? "closed" : state;
+        })();
+    </script>
+    <!-- dependencies of the tools -->
+    <script type="importmap">
+        {
+            "imports": {
+                "react": "/vendor/react.js",
+                "react-dom": "/vendor/react-dom.js",
+                "react-dom/client": "/vendor/react-dom-client.js",
+                "react/jsx-runtime": "/vendor/react-jsx-runtime.js"
+            }
+        }
+    </script>
+    <div class="w-full min-h-screen flex">
+        <div class="tools-sidebar-overlay fixed top-0 left-0 w-full h-full z-40 bg-foreground opacity-50" data-sidebar-toggle></div>
+        <aside class="tools-sidebar w-64 shrink-0 flex flex-col gap-6 p-4 bg-background">
+            <div class="flex gap-1 text-xl font-medium px-2 pt-1">
+                <a href="/" class="text-current no-underline">josemi</a>
+                <span class="opacity-60">/</span>
+                <a href="/tools" class="text-current no-underline opacity-60">tools</a>
             </div>
-            
-        </div>
-    
-</div>
-
-</header>
-
-    <main class="w-full py-0" style="flex:1;">
-    <div class="mx-auto w-full max-w-4xl px-6">
-    
-        
-        
-    <div class="flex flex-col gap-0 pt-4 pb-12">
-        <div class="text-4xl md:text-5xl font-heading leading-snug mb-0">
-            <span>Lapse</span>
-        </div>
-        
-            <div class="text-2xl opacity-60 font-medium">Calculate the time elapsed between two times, across as many intervals as you need.</div>
-        
-        <div class="mt-2 flex flex-wrap gap-2 items-center">
-            
-            
-        </div>
-    </div>
-    
+            <nav class="flex flex-col gap-1">
+                <!-- link to the main page of the tools -->
+                
+                
+                    <a href="/tools" class="flex items-center gap-2 px-2 py-2 rounded-lg text-sm text-current no-underline opacity-60 hover:opacity-90">
+                        <svg viewBox="0 0 24 24" width="1em" height="1em" class="shrink-0 text-base" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 5C4 5 4 4 5 4L9 4C10 4 10 5 10 5L10 9C10 9 10 10 9 10L5 10C4 10 4 9 4 9L4 5ZM4 15C4 15 4 14 5 14L9 14C10 14 10 15 10 15L10 19C10 19 10 20 9 20L5 20C4 20 4 19 4 19L4 15ZM14 15C14 15 14 14 15 14L19 14C20 14 20 15 20 15L20 19C20 19 20 20 19 20L15 20C14 20 14 19 14 19L14 15ZM14 5C14 5 14 4 15 4L19 4C20 4 20 5 20 5L20 9C20 9 20 10 19 10L15 10C14 10 14 9 14 9L14 5Z" /></svg>
+                        <span class="truncate">All tools</span>
+                    </a>
+                
+                
+                    
+                        <a href="/tools/lapse.html" aria-current="page" class="flex items-center gap-2 px-2 py-2 rounded-lg text-sm font-medium no-underline bg-primary text-primary-foreground">
+                            <svg viewBox="0 0 24 24" width="1em" height="1em" class="shrink-0 text-base" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12ZM12 7L12 12L14 14" /></svg>
+                            <span class="truncate">Lapse</span>
+                        </a>
+                    
+                    
+                
+                    
+                    
+                        <a href="/tools/password.html" class="flex items-center gap-2 px-2 py-2 rounded-lg text-sm text-current no-underline opacity-60 hover:opacity-90">
+                            <svg viewBox="0 0 24 24" width="1em" height="1em" class="shrink-0 text-base" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M10 11L4 17L4 20L7 20L7 18L9 18L9 16L11 16L12 15L13 14M10 11L10 9C10 6.23858 12.2386 4 15 4C17.7614 4 20 6.23858 20 9C20 11.7614 17.7614 14 15 14L13 14M15 9L15 9" /></svg>
+                            <span class="truncate">Password Generator</span>
+                        </a>
+                    
+                
+            </nav>
+        </aside>
+        <main class="w-full min-w-0 flex flex-col p-2">
+            <div class="w-full flex flex-col bg-white rounded-xl border-border border-1 shadow-sm" style="flex: 1;">
+                <header class="flex items-center gap-2 h-12 px-3 border-b-1 border-border text-sm">
+                    <button type="button" class="flex items-center p-1 rounded-md border-0 bg-transparent text-current text-lg cursor-pointer opacity-60 hover:opacity-90" aria-label="Toggle sidebar" data-sidebar-toggle>
+                        <svg viewBox="0 0 24 24" width="1em" height="1em" class="" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 4C4 4 4 6 4 6L4 18C4 18 4 20 6 20L18 20C20 20 20 18 20 18L20 6C20 6 20 4 18 4L6 4ZM10 5L10 19" /></svg>
+                    </button>
+                    <div class="w-px h-4 bg-border"></div>
+                    <nav class="flex items-center gap-1 min-w-0" aria-label="Breadcrumb">
+                        
+                        
+                            <a href="/tools" class="text-current no-underline opacity-60 hover:opacity-90">Tools</a>
+                            <span class="opacity-60">/</span>
+                            <span class="font-medium truncate">Lapse</span>
+                        
+                    </nav>
+                    <!-- source: path of the source file of the tool in the repository (e.g. "content/js/lapse.tsx") -->
+                    
+                        <a href="https://github.com/jmjuanes/josemi/blob/main/content/js/lapse.tsx" class="ml-auto flex items-center gap-1 text-current no-underline opacity-60 hover:opacity-90">
+                            <svg viewBox="0 0 24 24" width="1em" height="1em" class="" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14 5L10 19M7 8L3 12L7 16M17 8L21 12L17 16" /></svg>
+                            <span>Source</span>
+                        </a>
+                    
+                </header>
+                <div class="p-4 md:p-8" style="flex: 1;">
+                    <div class="mb-8">
+                        <div class="text-5xl font-heading mb-1">Lapse</div>
+                        <div class="text-xl opacity-60 max-w-3xl">Calculate the time elapsed between two times, across as many intervals as you need.</div>
+                    </div>
+                    
     <div class="prose">
         
 <!--html-->
-<div class="w-full max-w-md my-8 mx-auto p-6 border-1 border-gray-200 bg-white shadow-sm rounded-xl">
-    <!-- header for the times rows -->
-    <div class="grid grid-cols-4 gap-2 text-xs font-medium mb-2" aria-hidden="true">
-        <span class="text-center">Start</span>
-        <span class="text-center">End</span>
-        <span class="text-center">Elapsed</span>
-        <span></span>
-    </div>
-    <!-- intervals rows -->
-    <div id="rows" class="flex flex-col gap-2"></div>
-    <div class="flex gap-2 mt-4">
-        <button id="add" type="button" class="inline-flex gap-2 items-center py-2 px-3 rounded-lg bg-gray-950 hover:bg-gray-800 text-white border-0">
-            <svg class="block shrink-0 w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                <path d="M12 5v14M5 12h14" />
-            </svg>
-            <span class="font-medium text-sm">Add interval</span>
-        </button>
-        <button id="reset" type="button" class="py-2 px-3 bg-gray-100 hover:bg-gray-200 rounded-lg">
-            <span class="font-medium text-sm">Clear</span>
-        </button>
-    </div>
-    <div class="bg-gray-300 h-px my-6"></div>
-    <div class="flex items-center justify-between">
-        <span class="text-sm font-medium">Total</span>
-        <div class="text-right">
-            <div id="total" class="text-2xl font-bold" style="font-variant-numeric: tabular-nums; letter-spacing: -0.025em;">0h 00m</div>
-            <div id="decimal" class="text-sm opacity-80" style="font-variant-numeric: tabular-nums;">0.00 h</div>
-        </div>
-    </div>
-</div>
-<script src="/js/lapse.js"></script>
+<div id="lapse" class="my-8"></div>
+<script type="module">
+    import React from "react";
+    import { createRoot } from "react-dom/client";
+    import { Lapse } from "/js/lapse.js";
+
+    createRoot(document.getElementById("lapse")).render(React.createElement(Lapse));
+</script>
 <!--/html-->
+<h2 class="font-heading mb-4 text-3xl mt-6" id="how-it-works">How it works</h2>
+<ol class="list-inside pl-3 mt-2 mb-8"><li class="mb-2 pl-2">Enter the <strong class="font-bold">Start</strong> and <strong class="font-bold">End</strong> times of an interval. The time elapsed is calculated as soon as both times are set.</li><li class="mb-2 pl-2">Use <strong class="font-bold">Add interval</strong> to add as many intervals as you need, for example the different blocks of a working day. Remove any interval with its close button.</li><li class="mb-2 pl-2">The <strong class="font-bold">Total</strong> sums the time of all the intervals, both in hours and minutes (<code class="text-sm font-mono">1h 30m</code>) and in decimal hours (<code class="text-sm font-mono">1.50 h</code>), which is handy to fill in timesheets.</li></ol>
+<p class="leading-normal mb-6 block text-justify">A few things to keep in mind:<ul class="list-inside pl-3 mt-2 mb-8"><li class="mb-2 pl-2">Each interval must start and end on the same day: if the end time is before the start time, the interval is marked as invalid and it is not added to the total.</li><li class="mb-2 pl-2">Your intervals are saved in your browser, so they will still be there the next time you open Lapse. Use <strong class="font-bold">Clear</strong> to start from scratch.</li></ul></p>
+
     </div>
 
-
-    
-    
-</div>
-
-</main>
-
-    <footer class="w-full pt-12 pb-16">
-    <div class="w-full h-px bg-current mb-12 opacity-20"></div>
-    <div class="mx-auto w-full max-w-4xl px-6">
-    
-        <div class="sm:flex flex-wrap justify-between">
-            <div class="flex flex-wrap gap-4 items-center">
-                
-                    <a href="https://github.com/jmjuanes" class="font-medium text-base hover:underline">
-                        <span>GitHub</span>
-                    </a>
-                
-                    <a href="https://linkedin.com/in/jmjuanes" class="font-medium text-base hover:underline">
-                        <span>Linkedin</span>
-                    </a>
-                
+                </div>
             </div>
-            <div class="text-base text-current">
-                <span>Handcrafted by <b>Josemi</b>.</span>
-            </div>
-        </div>
-    
-</div>
-
-</footer>
-
+            <!-- footer, outside of the main card -->
+            <footer class="flex flex-wrap items-center justify-between gap-2 px-3 pt-3 pb-1 text-xs">
+                <div class="flex flex-wrap items-center gap-3">
+                    
+                        <a href="https://github.com/jmjuanes" class="text-current no-underline opacity-60 hover:opacity-90">GitHub</a>
+                    
+                        <a href="https://linkedin.com/in/jmjuanes" class="text-current no-underline opacity-60 hover:opacity-90">Linkedin</a>
+                    
+                </div>
+                <div class="opacity-60">
+                    <span>Handcrafted by <b>Josemi</b>.</span>
+                </div>
+            </footer>
+        </main>
+    </div>
+    <script>
+        // toggle the sidebar. The state is only saved on large screens
+        document.querySelectorAll("[data-sidebar-toggle]").forEach(element => {
+            element.addEventListener("click", () => {
+                const state = document.documentElement.dataset.sidebar === "open" ? "closed" : "open";
+                document.documentElement.dataset.sidebar = state;
+                if (!window.matchMedia("(max-width: 767px)").matches) {
+                    try {
+                        localStorage.setItem("tools:sidebar", state);
+                    } catch (error) {}
+                }
+            });
+        });
+    </script>
 </body>
 </html>
-

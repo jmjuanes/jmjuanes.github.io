@@ -1,12 +1,12 @@
 
 <!doctype html>
-<html lang="en" style="overscroll-behavior-x:none;" class="height-full">
+<html lang="en" style="overscroll-behavior-x:none;" class="height-full polar-light">
 <head>
     <!--
         josemi.xyz v0.0.0
         Repository: https://github.com/jmjuanes/josemi
-        Latest commit: 77e0b2aaa3419588b202938991ce91065e72fb41
-        Build date: Wednesday, November 25, 2026 at 8:55:34 PM GMT+1
+        Latest commit: f6543ce4f9746992f06abfeed1ef88e5f0fa7f47
+        Build date: Wednesday, December 23, 2026 at 4:27:55 PM GMT+1
     -->
     <meta charSet="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, user-scalable=no">
@@ -24,6 +24,7 @@
     <link rel="stylesheet" href="/vendor/highlight.css">
     <link rel="stylesheet" href="/vendor/low.css">
     <link rel="stylesheet" href="/css/polar.css">
+    <link rel="stylesheet" href="/css/solar.css">
     <link rel="stylesheet" href="/css/theme.css">
     <link rel="stylesheet" href="/css/utilities.css">
     <link rel="stylesheet" href="/css/aurora.css">
@@ -41,12 +42,97 @@
                     
                 </div>
             </div>
-            
+            <div class="flex items-center gap-6 text-xl">
+                <!-- featured links: shortcuts visible on desktop (on mobile, add them also to the menu links) -->
+                <div class="hidden md:flex gap-6">
+                    
+                        <a href="/tools/" class="text-current text-base">Tools</a>
+                    
+                </div>
+                <!-- menu button: only when there are links for the menu -->
+                
+                    <button type="button" data-menu-open aria-label="Open menu" aria-expanded="false" class="flex items-center p-0 border-0 bg-transparent text-current text-2xl cursor-pointer">
+                        <svg viewBox="0 0 24 24" width="1em" height="1em" class="" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 6L20 6M4 12L20 12M4 18L20 18" /></svg>
+                    </button>
+                
+            </div>
         </div>
     
 </div>
 
 </header>
+
+    <div data-menu hidden role="dialog" aria-modal="true" aria-label="Menu" class="fixed top-0 left-0 w-full h-full z-50 overflow-y-auto bg-foreground text-background">
+        <div class="w-full py-6">
+            <div class="mx-auto w-full max-w-4xl px-6">
+    
+                <div class="flex items-center justify-between text-xl">
+                    <a href="/" class="font-medium text-current">josemi</a>
+                    <button type="button" data-menu-close aria-label="Close menu" class="flex items-center p-0 border-0 bg-transparent text-current text-2xl cursor-pointer">
+                        <svg viewBox="0 0 24 24" width="1em" height="1em" class="" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 16.9L17 7M7 7L17 16.9" /></svg>
+                    </button>
+                </div>
+            
+</div>
+
+        </div>
+        <div class="mx-auto w-full max-w-4xl px-6">
+    
+            <nav class="pt-6 pb-12 flex flex-col gap-0">
+                
+                    
+                    
+                        <a href="/" class="flex py-4 text-3xl font-heading text-current no-underline">Home</a>
+                    
+                    <div class="border-b-1 border-background opacity-30"></div>
+                
+                    
+                        <button type="button" data-menu-group aria-expanded="false" class="flex items-center justify-between w-full px-0 py-4 border-0 bg-transparent text-current text-left text-3xl font-heading cursor-pointer">
+                            <span>Products</span>
+                            <svg viewBox="0 0 24 24" width="1em" height="1em" class="text-2xl" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 9L12 15L18 9" /></svg>
+                        </button>
+                        <div hidden>
+                            <div class="flex flex-col gap-3 m-0 pl-4 pb-6">
+                                
+                                    <a href="/folio/" class="text-xl text-current no-underline opacity-70">Folio</a>
+                                
+                            </div>
+                        </div>
+                    
+                    
+                    <div class="border-b-1 border-background opacity-30"></div>
+                
+                    
+                    
+                        <a href="/tools/" class="flex py-4 text-3xl font-heading text-current no-underline">Tools</a>
+                    
+                    <div class="border-b-1 border-background opacity-30"></div>
+                
+                    
+                    
+                        <a href="/writing/" class="flex py-4 text-3xl font-heading text-current no-underline">Writing</a>
+                    
+                    <div class="border-b-1 border-background opacity-30"></div>
+                
+                    
+                    
+                        <a href="/experiments/" class="flex py-4 text-3xl font-heading text-current no-underline">Experiments</a>
+                    
+                    <div class="border-b-1 border-background opacity-30"></div>
+                
+                    
+                    
+                        <a href="/projects/" class="flex py-4 text-3xl font-heading text-current no-underline">Projects</a>
+                    
+                    <div class="border-b-1 border-background opacity-30"></div>
+                
+            </nav>
+        
+</div>
+
+    </div>
+    <script type="module" src="/js/menu.js"></script>
+
 
     <main class="w-full py-0" style="flex:1;">
     <div class="mx-auto w-full max-w-4xl px-6">

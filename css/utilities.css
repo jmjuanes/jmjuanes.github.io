@@ -48,6 +48,7 @@
 
 /* border color utilities */
 .border-background { border-color: var(--background); }
+.border-foreground { border-color: var(--foreground); }
 .border-card { border-color: var(--card); }
 .border-popover { border-color: var(--popover); }
 .border-primary { border-color: var(--primary); }

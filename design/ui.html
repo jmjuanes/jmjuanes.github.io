@@ -1,0 +1,376 @@
+
+<!doctype html>
+<html lang="en" style="overscroll-behavior-x:none;" class="height-full polar-light">
+<head>
+    <!--
+        josemi.xyz v0.0.0
+        Repository: https://github.com/jmjuanes/josemi
+        Latest commit: f6543ce4f9746992f06abfeed1ef88e5f0fa7f47
+        Build date: Wednesday, December 23, 2026 at 4:27:55 PM GMT+1
+    -->
+    <meta charSet="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, user-scalable=no">
+    <meta name="title" content="UI">
+    <meta name="description" content="React components to build the tools and products of this website.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="">
+    <meta property="og:description" content="React components to build the tools and products of this website.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gilda+Display&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@100..900&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@100..900&display=swap">
+    <link rel="stylesheet" href="/vendor/highlight.css">
+    <link rel="stylesheet" href="/vendor/low.css">
+    <link rel="stylesheet" href="/css/polar.css">
+    <link rel="stylesheet" href="/css/solar.css">
+    <link rel="stylesheet" href="/css/theme.css">
+    <link rel="stylesheet" href="/css/utilities.css">
+    <link rel="stylesheet" href="/css/aurora.css">
+    <title>UI - josemi</title>
+</head>
+
+<body class="bg-background text-foreground font-body flex flex-col items-start">
+    <header class="w-full py-6">
+    <div class="mx-auto w-full max-w-4xl px-6">
+    
+        <div class="flex justify-between">
+            <div class="flex shrink-0 items-center">
+                <div class="flex gap-1 text-xl">
+                    <a href="/" class="font-medium text-current">josemi</a>
+                    
+                        <span> / </span>
+                        <a href="/design/index.html" class="opacity-60 text-current font-medium">design</a>
+                    
+                        <span> / </span>
+                        <a href="" class="opacity-60 text-current font-medium">ui</a>
+                    
+                </div>
+            </div>
+            <div class="flex items-center gap-6 text-xl">
+                <!-- featured links: shortcuts visible on desktop (on mobile, add them also to the menu links) -->
+                <div class="hidden md:flex gap-6">
+                    
+                        <a href="/tools/" class="text-current text-base">Tools</a>
+                    
+                </div>
+                <!-- menu button: only when there are links for the menu -->
+                
+                    <button type="button" data-menu-open aria-label="Open menu" aria-expanded="false" class="flex items-center p-0 border-0 bg-transparent text-current text-2xl cursor-pointer">
+                        <svg viewBox="0 0 24 24" width="1em" height="1em" class="" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 6L20 6M4 12L20 12M4 18L20 18" /></svg>
+                    </button>
+                
+            </div>
+        </div>
+    
+</div>
+
+</header>
+
+    <div data-menu hidden role="dialog" aria-modal="true" aria-label="Menu" class="fixed top-0 left-0 w-full h-full z-50 overflow-y-auto bg-foreground text-background">
+        <div class="w-full py-6">
+            <div class="mx-auto w-full max-w-4xl px-6">
+    
+                <div class="flex items-center justify-between text-xl">
+                    <a href="/" class="font-medium text-current">josemi</a>
+                    <button type="button" data-menu-close aria-label="Close menu" class="flex items-center p-0 border-0 bg-transparent text-current text-2xl cursor-pointer">
+                        <svg viewBox="0 0 24 24" width="1em" height="1em" class="" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 16.9L17 7M7 7L17 16.9" /></svg>
+                    </button>
+                </div>
+            
+</div>
+
+        </div>
+        <div class="mx-auto w-full max-w-4xl px-6">
+    
+            <nav class="pt-6 pb-12 flex flex-col gap-0">
+                
+                    
+                    
+                        <a href="/" class="flex py-4 text-3xl font-heading text-current no-underline">Home</a>
+                    
+                    <div class="border-b-1 border-background opacity-30"></div>
+                
+                    
+                        <button type="button" data-menu-group aria-expanded="false" class="flex items-center justify-between w-full px-0 py-4 border-0 bg-transparent text-current text-left text-3xl font-heading cursor-pointer">
+                            <span>Products</span>
+                            <svg viewBox="0 0 24 24" width="1em" height="1em" class="text-2xl" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 9L12 15L18 9" /></svg>
+                        </button>
+                        <div hidden>
+                            <div class="flex flex-col gap-3 m-0 pl-4 pb-6">
+                                
+                                    <a href="/folio/" class="text-xl text-current no-underline opacity-70">Folio</a>
+                                
+                            </div>
+                        </div>
+                    
+                    
+                    <div class="border-b-1 border-background opacity-30"></div>
+                
+                    
+                    
+                        <a href="/tools/" class="flex py-4 text-3xl font-heading text-current no-underline">Tools</a>
+                    
+                    <div class="border-b-1 border-background opacity-30"></div>
+                
+                    
+                    
+                        <a href="/writing/" class="flex py-4 text-3xl font-heading text-current no-underline">Writing</a>
+                    
+                    <div class="border-b-1 border-background opacity-30"></div>
+                
+                    
+                    
+                        <a href="/experiments/" class="flex py-4 text-3xl font-heading text-current no-underline">Experiments</a>
+                    
+                    <div class="border-b-1 border-background opacity-30"></div>
+                
+                    
+                    
+                        <a href="/projects/" class="flex py-4 text-3xl font-heading text-current no-underline">Projects</a>
+                    
+                    <div class="border-b-1 border-background opacity-30"></div>
+                
+            </nav>
+        
+</div>
+
+    </div>
+    <script type="module" src="/js/menu.js"></script>
+
+
+    <main class="w-full py-0" style="flex:1;">
+    <div class="mx-auto w-full max-w-4xl px-6">
+    
+        
+        
+    <div class="flex flex-col gap-0 pt-4 pb-12">
+        <div class="text-4xl md:text-5xl font-heading leading-snug mb-0">
+            <span>UI</span>
+        </div>
+        
+            <div class="text-2xl opacity-60 font-medium">React components to build the tools and products of this website.</div>
+        
+        <div class="mt-2 flex flex-wrap gap-2 items-center">
+            
+            
+        </div>
+    </div>
+    
+    <div class="prose">
+        
+<p class="leading-normal mb-6 block text-justify"><strong class="font-bold">UI</strong> is the set of React components of <strong class="font-bold">josemi/design</strong> that I use to build the small tools and products of this website. The components are built on top of the theme tokens (like <code class="text-sm font-mono">bg-primary</code> or <code class="text-sm font-mono">text-muted-foreground</code>), so they don't depend on any specific color palette: change the theme and all the components will follow it.</p>
+<p class="leading-normal mb-6 block text-justify">The set is intentionally small: all the components live in a single file, and a new component is only added when a tool really needs it.</p>
+<p class="leading-normal mb-6 block text-justify">All the components accept a <code class="text-sm font-mono">className</code> prop to add custom classes. The gap, padding and margin classes passed in <code class="text-sm font-mono">className</code> override the ones of the component, so <code class="text-sm font-mono">&lt;Card className=&quot;p-2&quot;&gt;</code> replaces the default padding of the card.</p>
+<h2 class="font-heading mb-4 text-3xl mt-6" id="alert">Alert</h2>
+<p class="leading-normal mb-6 block text-justify">Displays a short message to attract the attention of the user. Use <code class="text-sm font-mono">text</code> for a simple message, or <code class="text-sm font-mono">AlertTitle</code> and <code class="text-sm font-mono">AlertDescription</code> as children for a message with a title.</p>
+<!--html-->
+<div data-demo="alert" class="flex items-center justify-center p-6 rounded-xl border-1 border-border mb-6"></div>
+<!--/html-->
+<pre class="block font-mono overflow-x-auto mt-6 mb-8 bg-foreground text-background text-xs leading-relaxed p-6 rounded-xl">&lt;<span class="hljs-title class_">Alert</span> text=<span class="hljs-string">&quot;This is a default alert.&quot;</span> /&gt;
+<span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">Alert</span> <span class="hljs-attr">variant</span>=<span class="hljs-string">&quot;success&quot;</span> <span class="hljs-attr">text</span>=<span class="hljs-string">&quot;Your changes have been saved.&quot;</span> /&gt;</span></span>
+<span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">Alert</span> <span class="hljs-attr">variant</span>=<span class="hljs-string">&quot;error&quot;</span> <span class="hljs-attr">icon</span>=<span class="hljs-string">{</span>&lt;<span class="hljs-attr">InfoIcon</span> /&gt;</span>}&gt;
+    <span class="hljs-tag">&lt;<span class="hljs-name">AlertTitle</span>&gt;</span>Unable to save your changes<span class="hljs-tag">&lt;/<span class="hljs-name">AlertTitle</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">AlertDescription</span>&gt;</span>Check your connection and try again.<span class="hljs-tag">&lt;/<span class="hljs-name">AlertDescription</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">Alert</span>&gt;</span></span></pre>
+<div><table class="w-full mb-8 mt-6"><thead class="font-bold border-border border-b-2"><tr><td class="p-2">Prop</td><td class="p-2">Type</td><td class="p-2">Default</td><td class="p-2">Description</td></tr></thead><tbody><tr class="border-border border-b-1"><td class="p-2"><code class="text-sm font-mono">variant</code></td><td class="p-2"><code class="text-sm font-mono">string</code></td><td class="p-2"><code class="text-sm font-mono">&quot;default&quot;</code></td><td class="p-2">One of <code class="text-sm font-mono">&quot;default&quot;</code>, <code class="text-sm font-mono">&quot;info&quot;</code>, <code class="text-sm font-mono">&quot;success&quot;</code>, <code class="text-sm font-mono">&quot;warning&quot;</code> or <code class="text-sm font-mono">&quot;error&quot;</code>.</td></tr><tr class="border-border border-b-1"><td class="p-2"><code class="text-sm font-mono">text</code></td><td class="p-2"><code class="text-sm font-mono">string</code></td><td class="p-2"></td><td class="p-2">Text of the alert.</td></tr><tr class="border-border border-b-1"><td class="p-2"><code class="text-sm font-mono">children</code></td><td class="p-2"><code class="text-sm font-mono">ReactNode</code></td><td class="p-2"></td><td class="p-2">Content of the alert. Replaces <code class="text-sm font-mono">text</code>.</td></tr><tr class="border-border border-b-1"><td class="p-2"><code class="text-sm font-mono">icon</code></td><td class="p-2"><code class="text-sm font-mono">ReactNode</code></td><td class="p-2"></td><td class="p-2">Icon displayed before the content.</td></tr><tr class="border-border border-b-1"><td class="p-2"><code class="text-sm font-mono">iconClassName</code></td><td class="p-2"><code class="text-sm font-mono">string</code></td><td class="p-2"></td><td class="p-2">Custom classes for the icon container.</td></tr></tbody></table></div><div><table class="w-full mb-8 mt-6"><thead class="font-bold border-border border-b-2"><tr><td class="p-2">Component</td><td class="p-2">Description</td></tr></thead><tbody><tr class="border-border border-b-1"><td class="p-2"><code class="text-sm font-mono">AlertTitle</code></td><td class="p-2">Title of the alert.</td></tr><tr class="border-border border-b-1"><td class="p-2"><code class="text-sm font-mono">AlertDescription</code></td><td class="p-2">Description of the alert, displayed below the title.</td></tr></tbody></table></div><h2 class="font-heading mb-4 text-3xl mt-6" id="badge">Badge</h2>
+<p class="leading-normal mb-6 block text-justify">Displays a small status or label, like the state of an item or a tag.</p>
+<!--html-->
+<div data-demo="badge" class="flex items-center justify-center p-6 rounded-xl border-1 border-border mb-6"></div>
+<!--/html-->
+<pre class="block font-mono overflow-x-auto mt-6 mb-8 bg-foreground text-background text-xs leading-relaxed p-6 rounded-xl">&lt;<span class="hljs-title class_">Badge</span>&gt;<span class="hljs-title class_">New</span>&lt;/<span class="hljs-title class_">Badge</span>&gt;
+<span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">Badge</span> <span class="hljs-attr">variant</span>=<span class="hljs-string">&quot;success&quot;</span>&gt;</span>Completed<span class="hljs-tag">&lt;/<span class="hljs-name">Badge</span>&gt;</span></span>
+<span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">Badge</span> <span class="hljs-attr">variant</span>=<span class="hljs-string">&quot;error&quot;</span>&gt;</span>Failed<span class="hljs-tag">&lt;/<span class="hljs-name">Badge</span>&gt;</span></span></pre>
+<div><table class="w-full mb-8 mt-6"><thead class="font-bold border-border border-b-2"><tr><td class="p-2">Prop</td><td class="p-2">Type</td><td class="p-2">Default</td><td class="p-2">Description</td></tr></thead><tbody><tr class="border-border border-b-1"><td class="p-2"><code class="text-sm font-mono">variant</code></td><td class="p-2"><code class="text-sm font-mono">string</code></td><td class="p-2"><code class="text-sm font-mono">&quot;primary&quot;</code></td><td class="p-2">One of <code class="text-sm font-mono">&quot;primary&quot;</code>, <code class="text-sm font-mono">&quot;secondary&quot;</code>, <code class="text-sm font-mono">&quot;info&quot;</code>, <code class="text-sm font-mono">&quot;success&quot;</code>, <code class="text-sm font-mono">&quot;warning&quot;</code> or <code class="text-sm font-mono">&quot;error&quot;</code>.</td></tr></tbody></table></div><h2 class="font-heading mb-4 text-3xl mt-6" id="button">Button</h2>
+<p class="leading-normal mb-6 block text-justify">Triggers an action when clicked. Buttons are rendered with <code class="text-sm font-mono">type=&quot;button&quot;</code> by default, so they will not submit forms unless you set <code class="text-sm font-mono">type=&quot;submit&quot;</code>.</p>
+<!--html-->
+<div data-demo="button" class="flex items-center justify-center p-6 rounded-xl border-1 border-border mb-6"></div>
+<!--/html-->
+<pre class="block font-mono overflow-x-auto mt-6 mb-8 bg-foreground text-background text-xs leading-relaxed p-6 rounded-xl">&lt;<span class="hljs-title class_">Button</span> onClick={<span class="hljs-function">() =&gt;</span> <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;clicked&quot;</span>)}&gt;<span class="hljs-title class_">Primary</span>&lt;/<span class="hljs-title class_">Button</span>&gt;
+<span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">Button</span> <span class="hljs-attr">variant</span>=<span class="hljs-string">&quot;secondary&quot;</span>&gt;</span>Secondary<span class="hljs-tag">&lt;/<span class="hljs-name">Button</span>&gt;</span></span>
+<span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">Button</span> <span class="hljs-attr">variant</span>=<span class="hljs-string">&quot;destructive&quot;</span>&gt;</span>Destructive<span class="hljs-tag">&lt;/<span class="hljs-name">Button</span>&gt;</span></span>
+<span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">Button</span> <span class="hljs-attr">size</span>=<span class="hljs-string">&quot;lg&quot;</span> <span class="hljs-attr">disabled</span>&gt;</span>Disabled<span class="hljs-tag">&lt;/<span class="hljs-name">Button</span>&gt;</span></span></pre>
+<div><table class="w-full mb-8 mt-6"><thead class="font-bold border-border border-b-2"><tr><td class="p-2">Prop</td><td class="p-2">Type</td><td class="p-2">Default</td><td class="p-2">Description</td></tr></thead><tbody><tr class="border-border border-b-1"><td class="p-2"><code class="text-sm font-mono">variant</code></td><td class="p-2"><code class="text-sm font-mono">string</code></td><td class="p-2"><code class="text-sm font-mono">&quot;primary&quot;</code></td><td class="p-2">One of <code class="text-sm font-mono">&quot;primary&quot;</code>, <code class="text-sm font-mono">&quot;secondary&quot;</code> or <code class="text-sm font-mono">&quot;destructive&quot;</code>.</td></tr><tr class="border-border border-b-1"><td class="p-2"><code class="text-sm font-mono">size</code></td><td class="p-2"><code class="text-sm font-mono">string</code></td><td class="p-2"><code class="text-sm font-mono">&quot;md&quot;</code></td><td class="p-2">One of <code class="text-sm font-mono">&quot;sm&quot;</code>, <code class="text-sm font-mono">&quot;md&quot;</code> or <code class="text-sm font-mono">&quot;lg&quot;</code>.</td></tr><tr class="border-border border-b-1"><td class="p-2"><code class="text-sm font-mono">disabled</code></td><td class="p-2"><code class="text-sm font-mono">boolean</code></td><td class="p-2"><code class="text-sm font-mono">false</code></td><td class="p-2">Displays the button as disabled.</td></tr><tr class="border-border border-b-1"><td class="p-2"><code class="text-sm font-mono">type</code></td><td class="p-2"><code class="text-sm font-mono">string</code></td><td class="p-2"><code class="text-sm font-mono">&quot;button&quot;</code></td><td class="p-2">HTML type of the button.</td></tr></tbody></table></div><h2 class="font-heading mb-4 text-3xl mt-6" id="input">Input</h2>
+<p class="leading-normal mb-6 block text-justify">A text field. Wrap it in a <code class="text-sm font-mono">Field</code> with a <code class="text-sm font-mono">FieldLabel</code> to give it an accessible name.</p>
+<!--html-->
+<div data-demo="input" class="flex items-center justify-center p-6 rounded-xl border-1 border-border mb-6"></div>
+<!--/html-->
+<pre class="block font-mono overflow-x-auto mt-6 mb-8 bg-foreground text-background text-xs leading-relaxed p-6 rounded-xl">&lt;<span class="hljs-title class_">Field</span>&gt;
+    <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">FieldLabel</span> <span class="hljs-attr">htmlFor</span>=<span class="hljs-string">&quot;name&quot;</span>&gt;</span>Name<span class="hljs-tag">&lt;/<span class="hljs-name">FieldLabel</span>&gt;</span></span>
+    <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">Input</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;name&quot;</span> <span class="hljs-attr">placeholder</span>=<span class="hljs-string">&quot;Your name&quot;</span> <span class="hljs-attr">value</span>=<span class="hljs-string">{name}</span> <span class="hljs-attr">onChange</span>=<span class="hljs-string">{event</span> =&gt;</span> setName(event.target.value)} /&gt;</span>
+&lt;/<span class="hljs-title class_">Field</span>&gt;</pre>
+<div><table class="w-full mb-8 mt-6"><thead class="font-bold border-border border-b-2"><tr><td class="p-2">Prop</td><td class="p-2">Type</td><td class="p-2">Default</td><td class="p-2">Description</td></tr></thead><tbody><tr class="border-border border-b-1"><td class="p-2"><code class="text-sm font-mono">disabled</code></td><td class="p-2"><code class="text-sm font-mono">boolean</code></td><td class="p-2"><code class="text-sm font-mono">false</code></td><td class="p-2">Displays the input as disabled.</td></tr></tbody></table></div>Any other attribute of the <code class="text-sm font-mono">&lt;input&gt;</code> element (<code class="text-sm font-mono">type</code>, <code class="text-sm font-mono">value</code>, <code class="text-sm font-mono">placeholder</code>, <code class="text-sm font-mono">onChange</code>...) is also supported.
+<h2 class="font-heading mb-4 text-3xl mt-6" id="textarea">Textarea</h2>
+<p class="leading-normal mb-6 block text-justify">A multi-line text field.</p>
+<!--html-->
+<div data-demo="textarea" class="flex items-center justify-center p-6 rounded-xl border-1 border-border mb-6"></div>
+<!--/html-->
+<pre class="block font-mono overflow-x-auto mt-6 mb-8 bg-foreground text-background text-xs leading-relaxed p-6 rounded-xl">&lt;<span class="hljs-title class_">Field</span>&gt;
+    <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">FieldLabel</span> <span class="hljs-attr">htmlFor</span>=<span class="hljs-string">&quot;message&quot;</span>&gt;</span>Message<span class="hljs-tag">&lt;/<span class="hljs-name">FieldLabel</span>&gt;</span></span>
+    <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">Textarea</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;message&quot;</span> <span class="hljs-attr">placeholder</span>=<span class="hljs-string">&quot;Write your message here&quot;</span> /&gt;</span></span>
+&lt;/<span class="hljs-title class_">Field</span>&gt;</pre>
+<div><table class="w-full mb-8 mt-6"><thead class="font-bold border-border border-b-2"><tr><td class="p-2">Prop</td><td class="p-2">Type</td><td class="p-2">Default</td><td class="p-2">Description</td></tr></thead><tbody><tr class="border-border border-b-1"><td class="p-2"><code class="text-sm font-mono">rows</code></td><td class="p-2"><code class="text-sm font-mono">number</code></td><td class="p-2"><code class="text-sm font-mono">3</code></td><td class="p-2">Number of visible rows.</td></tr><tr class="border-border border-b-1"><td class="p-2"><code class="text-sm font-mono">disabled</code></td><td class="p-2"><code class="text-sm font-mono">boolean</code></td><td class="p-2"><code class="text-sm font-mono">false</code></td><td class="p-2">Displays the textarea as disabled.</td></tr></tbody></table></div><h2 class="font-heading mb-4 text-3xl mt-6" id="select">Select</h2>
+<p class="leading-normal mb-6 block text-justify">A native select to pick one value from a list. The options can be provided with the <code class="text-sm font-mono">options</code> prop or as <code class="text-sm font-mono">&lt;option&gt;</code> children.</p>
+<!--html-->
+<div data-demo="select" class="flex items-center justify-center p-6 rounded-xl border-1 border-border mb-6"></div>
+<!--/html-->
+<pre class="block font-mono overflow-x-auto mt-6 mb-8 bg-foreground text-background text-xs leading-relaxed p-6 rounded-xl">&lt;<span class="hljs-title class_">Select</span>
+    value={language}
+    onChange={<span class="hljs-function"><span class="hljs-params">event</span> =&gt;</span> <span class="hljs-title function_">setLanguage</span>(event.<span class="hljs-property">target</span>.<span class="hljs-property">value</span>)}
+    options={[
+        { <span class="hljs-attr">value</span>: <span class="hljs-string">&quot;en&quot;</span>, <span class="hljs-attr">text</span>: <span class="hljs-string">&quot;English&quot;</span> },
+        { <span class="hljs-attr">value</span>: <span class="hljs-string">&quot;es&quot;</span>, <span class="hljs-attr">text</span>: <span class="hljs-string">&quot;Spanish&quot;</span> },
+    ]}
+/&gt;</pre>
+<div><table class="w-full mb-8 mt-6"><thead class="font-bold border-border border-b-2"><tr><td class="p-2">Prop</td><td class="p-2">Type</td><td class="p-2">Default</td><td class="p-2">Description</td></tr></thead><tbody><tr class="border-border border-b-1"><td class="p-2"><code class="text-sm font-mono">options</code></td><td class="p-2"><code class="text-sm font-mono">array</code></td><td class="p-2"><code class="text-sm font-mono">[]</code></td><td class="p-2">List of options, each one with <code class="text-sm font-mono">value</code>, <code class="text-sm font-mono">text</code> and an optional <code class="text-sm font-mono">disabled</code>. Ignored if <code class="text-sm font-mono">children</code> are provided.</td></tr><tr class="border-border border-b-1"><td class="p-2"><code class="text-sm font-mono">disabled</code></td><td class="p-2"><code class="text-sm font-mono">boolean</code></td><td class="p-2"><code class="text-sm font-mono">false</code></td><td class="p-2">Displays the select as disabled.</td></tr></tbody></table></div><h2 class="font-heading mb-4 text-3xl mt-6" id="checkbox">Checkbox</h2>
+<p class="leading-normal mb-6 block text-justify">A native checkbox, colored with the primary color of the theme. Place it in a horizontal <code class="text-sm font-mono">Field</code> next to its <code class="text-sm font-mono">FieldLabel</code>, and use <code class="text-sm font-mono">FieldContent</code> to add a description.</p>
+<!--html-->
+<div data-demo="checkbox" class="flex items-center justify-center p-6 rounded-xl border-1 border-border mb-6"></div>
+<!--/html-->
+<pre class="block font-mono overflow-x-auto mt-6 mb-8 bg-foreground text-background text-xs leading-relaxed p-6 rounded-xl">&lt;<span class="hljs-title class_">Field</span> orientation=<span class="hljs-string">&quot;horizontal&quot;</span>&gt;
+    <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">Checkbox</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;terms&quot;</span> <span class="hljs-attr">checked</span>=<span class="hljs-string">{accepted}</span> <span class="hljs-attr">onChange</span>=<span class="hljs-string">{event</span> =&gt;</span> setAccepted(event.target.checked)} /&gt;</span>
+    <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">FieldLabel</span> <span class="hljs-attr">htmlFor</span>=<span class="hljs-string">&quot;terms&quot;</span>&gt;</span>Accept terms and conditions<span class="hljs-tag">&lt;/<span class="hljs-name">FieldLabel</span>&gt;</span></span>
+&lt;/<span class="hljs-title class_">Field</span>&gt;
+<span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">Field</span> <span class="hljs-attr">orientation</span>=<span class="hljs-string">&quot;horizontal&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">Checkbox</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;newsletter&quot;</span> <span class="hljs-attr">defaultChecked</span> /&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">FieldContent</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">FieldLabel</span> <span class="hljs-attr">htmlFor</span>=<span class="hljs-string">&quot;newsletter&quot;</span>&gt;</span>Subscribe to the newsletter<span class="hljs-tag">&lt;/<span class="hljs-name">FieldLabel</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">FieldDescription</span>&gt;</span>Receive an email when a new post is published.<span class="hljs-tag">&lt;/<span class="hljs-name">FieldDescription</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">FieldContent</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">Field</span>&gt;</span></span></pre>
+<div><table class="w-full mb-8 mt-6"><thead class="font-bold border-border border-b-2"><tr><td class="p-2">Prop</td><td class="p-2">Type</td><td class="p-2">Default</td><td class="p-2">Description</td></tr></thead><tbody><tr class="border-border border-b-1"><td class="p-2"><code class="text-sm font-mono">checked</code></td><td class="p-2"><code class="text-sm font-mono">boolean</code></td><td class="p-2"></td><td class="p-2">Checked state, for controlled checkboxes. Use <code class="text-sm font-mono">defaultChecked</code> for uncontrolled ones.</td></tr><tr class="border-border border-b-1"><td class="p-2"><code class="text-sm font-mono">disabled</code></td><td class="p-2"><code class="text-sm font-mono">boolean</code></td><td class="p-2"><code class="text-sm font-mono">false</code></td><td class="p-2">Displays the checkbox as disabled.</td></tr></tbody></table></div><h2 class="font-heading mb-4 text-3xl mt-6" id="field">Field</h2>
+<p class="leading-normal mb-6 block text-justify">Groups a form control with its label, a description and a validation error.</p>
+<!--html-->
+<div data-demo="field" class="flex items-center justify-center p-6 rounded-xl border-1 border-border mb-6"></div>
+<!--/html-->
+<pre class="block font-mono overflow-x-auto mt-6 mb-8 bg-foreground text-background text-xs leading-relaxed p-6 rounded-xl">&lt;<span class="hljs-title class_">Field</span>&gt;
+    <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">FieldLabel</span> <span class="hljs-attr">htmlFor</span>=<span class="hljs-string">&quot;email&quot;</span>&gt;</span>Email<span class="hljs-tag">&lt;/<span class="hljs-name">FieldLabel</span>&gt;</span></span>
+    <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">Input</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;email&quot;</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;email&quot;</span> <span class="hljs-attr">value</span>=<span class="hljs-string">{email}</span> <span class="hljs-attr">onChange</span>=<span class="hljs-string">{event</span> =&gt;</span> setEmail(event.target.value)} /&gt;</span>
+    <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">FieldDescription</span>&gt;</span>We will never share your email.<span class="hljs-tag">&lt;/<span class="hljs-name">FieldDescription</span>&gt;</span></span>
+    {!isValid &amp;&amp; <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">FieldError</span>&gt;</span>Enter a valid email address.<span class="hljs-tag">&lt;/<span class="hljs-name">FieldError</span>&gt;</span></span>}
+&lt;/<span class="hljs-title class_">Field</span>&gt;</pre>
+<p class="leading-normal mb-6 block text-justify">Related fields can be grouped in a <code class="text-sm font-mono">FieldSet</code> with a <code class="text-sm font-mono">FieldLegend</code>, which gives the group an accessible name. Use a <code class="text-sm font-mono">FieldGroup</code> to stack the fields.</p>
+<!--html-->
+<div data-demo="field-set" class="flex items-center justify-center p-6 rounded-xl border-1 border-border mb-6"></div>
+<!--/html-->
+<pre class="block font-mono overflow-x-auto mt-6 mb-8 bg-foreground text-background text-xs leading-relaxed p-6 rounded-xl">&lt;<span class="hljs-title class_">FieldSet</span>&gt;
+    <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">FieldLegend</span>&gt;</span>Notifications<span class="hljs-tag">&lt;/<span class="hljs-name">FieldLegend</span>&gt;</span></span>
+    <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">FieldDescription</span>&gt;</span>Choose how you want to be notified.<span class="hljs-tag">&lt;/<span class="hljs-name">FieldDescription</span>&gt;</span></span>
+    <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">FieldGroup</span> <span class="hljs-attr">className</span>=<span class="hljs-string">&quot;gap-3&quot;</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">Field</span> <span class="hljs-attr">orientation</span>=<span class="hljs-string">&quot;horizontal&quot;</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">Checkbox</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;email&quot;</span> /&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">FieldLabel</span> <span class="hljs-attr">htmlFor</span>=<span class="hljs-string">&quot;email&quot;</span>&gt;</span>Email<span class="hljs-tag">&lt;/<span class="hljs-name">FieldLabel</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">Field</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">Field</span> <span class="hljs-attr">orientation</span>=<span class="hljs-string">&quot;horizontal&quot;</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">Checkbox</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;push&quot;</span> /&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">FieldLabel</span> <span class="hljs-attr">htmlFor</span>=<span class="hljs-string">&quot;push&quot;</span>&gt;</span>Push notifications<span class="hljs-tag">&lt;/<span class="hljs-name">FieldLabel</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">Field</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">FieldGroup</span>&gt;</span></span>
+&lt;/<span class="hljs-title class_">FieldSet</span>&gt;</pre>
+<div><table class="w-full mb-8 mt-6"><thead class="font-bold border-border border-b-2"><tr><td class="p-2">Component</td><td class="p-2">Description</td></tr></thead><tbody><tr class="border-border border-b-1"><td class="p-2"><code class="text-sm font-mono">Field</code></td><td class="p-2">Container of a field. Accepts an <code class="text-sm font-mono">orientation</code> prop: <code class="text-sm font-mono">&quot;vertical&quot;</code> (default) stacks the children, <code class="text-sm font-mono">&quot;horizontal&quot;</code> places them in a row (for checkboxes).</td></tr><tr class="border-border border-b-1"><td class="p-2"><code class="text-sm font-mono">FieldLabel</code></td><td class="p-2">Label of the field. Use the <code class="text-sm font-mono">htmlFor</code> prop to link it to the control.</td></tr><tr class="border-border border-b-1"><td class="p-2"><code class="text-sm font-mono">FieldTitle</code></td><td class="p-2">Title of the field, for controls that can not be linked to a label, like a <code class="text-sm font-mono">SegmentedControl</code>.</td></tr><tr class="border-border border-b-1"><td class="p-2"><code class="text-sm font-mono">FieldDescription</code></td><td class="p-2">Helper text of the field.</td></tr><tr class="border-border border-b-1"><td class="p-2"><code class="text-sm font-mono">FieldError</code></td><td class="p-2">Validation error of the field. It is announced to screen readers when it appears.</td></tr><tr class="border-border border-b-1"><td class="p-2"><code class="text-sm font-mono">FieldContent</code></td><td class="p-2">Stacks the label and the description next to the control in a horizontal field.</td></tr><tr class="border-border border-b-1"><td class="p-2"><code class="text-sm font-mono">FieldGroup</code></td><td class="p-2">Stacks several fields.</td></tr><tr class="border-border border-b-1"><td class="p-2"><code class="text-sm font-mono">FieldSet</code></td><td class="p-2">Set of related fields (native <code class="text-sm font-mono">fieldset</code>).</td></tr><tr class="border-border border-b-1"><td class="p-2"><code class="text-sm font-mono">FieldLegend</code></td><td class="p-2">Title of a <code class="text-sm font-mono">FieldSet</code> (native <code class="text-sm font-mono">legend</code>).</td></tr></tbody></table></div><h2 class="font-heading mb-4 text-3xl mt-6" id="card">Card</h2>
+<p class="leading-normal mb-6 block text-justify">A container to group related content and actions. It is composed of <code class="text-sm font-mono">Card</code>, <code class="text-sm font-mono">CardHeader</code>, <code class="text-sm font-mono">CardTitle</code>, <code class="text-sm font-mono">CardDescription</code> and <code class="text-sm font-mono">CardFooter</code>.</p>
+<!--html-->
+<div data-demo="card" class="flex items-center justify-center p-6 rounded-xl border-1 border-border mb-6"></div>
+<!--/html-->
+<pre class="block font-mono overflow-x-auto mt-6 mb-8 bg-foreground text-background text-xs leading-relaxed p-6 rounded-xl">&lt;<span class="hljs-title class_">Card</span>&gt;
+    <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">CardHeader</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">CardTitle</span>&gt;</span>Create project<span class="hljs-tag">&lt;/<span class="hljs-name">CardTitle</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">CardDescription</span>&gt;</span>Deploy your new project in one click.<span class="hljs-tag">&lt;/<span class="hljs-name">CardDescription</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">CardHeader</span>&gt;</span></span>
+    <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">Input</span> <span class="hljs-attr">placeholder</span>=<span class="hljs-string">&quot;Name of your project&quot;</span> /&gt;</span></span>
+    <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">CardFooter</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">Button</span> <span class="hljs-attr">variant</span>=<span class="hljs-string">&quot;secondary&quot;</span>&gt;</span>Cancel<span class="hljs-tag">&lt;/<span class="hljs-name">Button</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">Button</span>&gt;</span>Create<span class="hljs-tag">&lt;/<span class="hljs-name">Button</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">CardFooter</span>&gt;</span></span>
+&lt;/<span class="hljs-title class_">Card</span>&gt;</pre>
+<h2 class="font-heading mb-4 text-3xl mt-6" id="dialog">Dialog</h2>
+<p class="leading-normal mb-6 block text-justify">A modal window displayed on top of the page. It is controlled with the <code class="text-sm font-mono">open</code> prop, and calls <code class="text-sm font-mono">onClose</code> when the user presses <code class="text-sm font-mono">Escape</code>, clicks outside the dialog or clicks the close button. It is composed of <code class="text-sm font-mono">Dialog</code>, <code class="text-sm font-mono">DialogHeader</code>, <code class="text-sm font-mono">DialogTitle</code>, <code class="text-sm font-mono">DialogDescription</code> and <code class="text-sm font-mono">DialogFooter</code>.</p>
+<!--html-->
+<div data-demo="dialog" class="flex items-center justify-center p-6 rounded-xl border-1 border-border mb-6"></div>
+<!--/html-->
+<pre class="block font-mono overflow-x-auto mt-6 mb-8 bg-foreground text-background text-xs leading-relaxed p-6 rounded-xl">&lt;<span class="hljs-title class_">Button</span> onClick={<span class="hljs-function">() =&gt;</span> <span class="hljs-title function_">setOpen</span>(<span class="hljs-literal">true</span>)}&gt;<span class="hljs-title class_">Edit</span> profile&lt;/<span class="hljs-title class_">Button</span>&gt;
+<span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">Dialog</span> <span class="hljs-attr">open</span>=<span class="hljs-string">{open}</span> <span class="hljs-attr">onClose</span>=<span class="hljs-string">{()</span> =&gt;</span> setOpen(false)}&gt;
+    <span class="hljs-tag">&lt;<span class="hljs-name">DialogHeader</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">DialogTitle</span>&gt;</span>Edit profile<span class="hljs-tag">&lt;/<span class="hljs-name">DialogTitle</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">DialogDescription</span>&gt;</span>Make changes to your profile here.<span class="hljs-tag">&lt;/<span class="hljs-name">DialogDescription</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">DialogHeader</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">Field</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">FieldLabel</span> <span class="hljs-attr">htmlFor</span>=<span class="hljs-string">&quot;name&quot;</span>&gt;</span>Name<span class="hljs-tag">&lt;/<span class="hljs-name">FieldLabel</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">Input</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;name&quot;</span> /&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">Field</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">DialogFooter</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">Button</span> <span class="hljs-attr">variant</span>=<span class="hljs-string">&quot;secondary&quot;</span> <span class="hljs-attr">onClick</span>=<span class="hljs-string">{()</span> =&gt;</span> setOpen(false)}&gt;Cancel<span class="hljs-tag">&lt;/<span class="hljs-name">Button</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">Button</span> <span class="hljs-attr">onClick</span>=<span class="hljs-string">{save}</span>&gt;</span>Save changes<span class="hljs-tag">&lt;/<span class="hljs-name">Button</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">DialogFooter</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">Dialog</span>&gt;</span></span></pre>
+<div><table class="w-full mb-8 mt-6"><thead class="font-bold border-border border-b-2"><tr><td class="p-2">Prop</td><td class="p-2">Type</td><td class="p-2">Default</td><td class="p-2">Description</td></tr></thead><tbody><tr class="border-border border-b-1"><td class="p-2"><code class="text-sm font-mono">open</code></td><td class="p-2"><code class="text-sm font-mono">boolean</code></td><td class="p-2"></td><td class="p-2">Displays the dialog.</td></tr><tr class="border-border border-b-1"><td class="p-2"><code class="text-sm font-mono">onClose</code></td><td class="p-2"><code class="text-sm font-mono">function</code></td><td class="p-2"></td><td class="p-2">Called when the user requests to close the dialog.</td></tr><tr class="border-border border-b-1"><td class="p-2"><code class="text-sm font-mono">showCloseButton</code></td><td class="p-2"><code class="text-sm font-mono">boolean</code></td><td class="p-2"><code class="text-sm font-mono">true</code></td><td class="p-2">Displays the close button in the top right corner.</td></tr></tbody></table></div>The dialog is rendered at the end of the <code class="text-sm font-mono">body</code>, locks the scroll of the page and moves the focus into it while it is open. <code class="text-sm font-mono">DialogTitle</code> and <code class="text-sm font-mono">DialogDescription</code> are used as the accessible name and description of the dialog.
+<h2 class="font-heading mb-4 text-3xl mt-6" id="segmentedcontrol">SegmentedControl</h2>
+<p class="leading-normal mb-6 block text-justify">Picks a single value from a small set of options, all of them visible at once. Values can be strings, numbers or booleans.</p>
+<!--html-->
+<div data-demo="segmented-control" class="flex items-center justify-center p-6 rounded-xl border-1 border-border mb-6"></div>
+<!--/html-->
+<pre class="block font-mono overflow-x-auto mt-6 mb-8 bg-foreground text-background text-xs leading-relaxed p-6 rounded-xl">&lt;<span class="hljs-title class_">Field</span>&gt;
+    <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">FieldTitle</span>&gt;</span>Language<span class="hljs-tag">&lt;/<span class="hljs-name">FieldTitle</span>&gt;</span></span>
+    <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">SegmentedControl</span>
+        <span class="hljs-attr">value</span>=<span class="hljs-string">{language}</span>
+        <span class="hljs-attr">onChange</span>=<span class="hljs-string">{setLanguage}</span>
+        <span class="hljs-attr">items</span>=<span class="hljs-string">{[</span>
+            { <span class="hljs-attr">value:</span> &quot;<span class="hljs-attr">en</span>&quot;, <span class="hljs-attr">text:</span> &quot;<span class="hljs-attr">English</span>&quot; },
+            { <span class="hljs-attr">value:</span> &quot;<span class="hljs-attr">es</span>&quot;, <span class="hljs-attr">text:</span> &quot;<span class="hljs-attr">Spanish</span>&quot; },
+        ]}
+    /&gt;</span></span>
+&lt;/<span class="hljs-title class_">Field</span>&gt;</pre>
+<div><table class="w-full mb-8 mt-6"><thead class="font-bold border-border border-b-2"><tr><td class="p-2">Prop</td><td class="p-2">Type</td><td class="p-2">Default</td><td class="p-2">Description</td></tr></thead><tbody><tr class="border-border border-b-1"><td class="p-2"><code class="text-sm font-mono">items</code></td><td class="p-2"><code class="text-sm font-mono">array</code></td><td class="p-2"></td><td class="p-2">List of items, each one with <code class="text-sm font-mono">value</code>, <code class="text-sm font-mono">text</code> and an optional <code class="text-sm font-mono">disabled</code>.</td></tr><tr class="border-border border-b-1"><td class="p-2"><code class="text-sm font-mono">value</code></td><td class="p-2"><code class="text-sm font-mono">any</code></td><td class="p-2"></td><td class="p-2">Value of the selected item.</td></tr><tr class="border-border border-b-1"><td class="p-2"><code class="text-sm font-mono">onChange</code></td><td class="p-2"><code class="text-sm font-mono">function</code></td><td class="p-2"></td><td class="p-2">Called with the value of the new selected item.</td></tr><tr class="border-border border-b-1"><td class="p-2"><code class="text-sm font-mono">disabled</code></td><td class="p-2"><code class="text-sm font-mono">boolean</code></td><td class="p-2"><code class="text-sm font-mono">false</code></td><td class="p-2">Disables all the items.</td></tr></tbody></table></div><!--html-->
+<script type="importmap">
+    {
+        "imports": {
+            "react": "/vendor/react.js",
+            "react-dom": "/vendor/react-dom.js",
+            "react-dom/client": "/vendor/react-dom-client.js",
+            "react/jsx-runtime": "/vendor/react-jsx-runtime.js"
+        }
+    }
+</script>
+<script type="module">
+    import { mount } from "/js/design.js";
+    mount();
+</script>
+<!--/html-->
+    </div>
+
+
+    
+    
+</div>
+
+</main>
+
+    <footer class="w-full pt-12 pb-16">
+    <div class="w-full h-px bg-current mb-12 opacity-20"></div>
+    <div class="mx-auto w-full max-w-4xl px-6">
+    
+        <div class="sm:flex flex-wrap justify-between">
+            <div class="flex flex-wrap gap-4 items-center">
+                
+                    <a href="https://github.com/jmjuanes" class="font-medium text-base hover:underline">
+                        <span>GitHub</span>
+                    </a>
+                
+                    <a href="https://linkedin.com/in/jmjuanes" class="font-medium text-base hover:underline">
+                        <span>Linkedin</span>
+                    </a>
+                
+            </div>
+            <div class="text-base text-current">
+                <span>Handcrafted by <b>Josemi</b>.</span>
+            </div>
+        </div>
+    
+</div>
+
+</footer>
+
+</body>
+</html>
+

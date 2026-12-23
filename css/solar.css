@@ -1,0 +1,25 @@
+:root {
+    /* dark colors */
+    --solar-dark-1: #211E1A;
+    --solar-dark-2: #302C27;
+    --solar-dark-3: #433E37;
+    --solar-dark-4: #635B50;
+
+    /* sand colors */
+    --solar-sand-1: #E4DCCD;
+    --solar-sand-2: #EEE8DC;
+    --solar-sand-3: #F7F3EA;
+
+    /* clay colors */
+    --solar-clay-1: #E7A47E;
+    --solar-clay-2: #AD5630;
+    --solar-clay-3: #8A3F22;
+
+    /* accent colors */
+    --solar-accent-red: #B04A43;
+    --solar-accent-orange: #D2843F;
+    --solar-accent-yellow: #D4A646;
+    --solar-accent-green: #7F935F;
+    --solar-accent-purple: #8C6F94;
+    --solar-accent-magenta: #B26A7C;
+}

@@ -1,132 +1,279 @@
+import { useEffect, useId, useRef, useState } from "react";
+import { Button, Card, Input, Field, FieldLabel, FieldTitle } from "./ui.js";
+import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 const STORAGE_KEY = "lapse";
-const emptyRow = () => ({ start: "", end: "" });
 
-const rowsEl = document.querySelector("#rows");
-const totalEl = document.querySelector("#total");
-const decimalEl = document.querySelector("#decimal");
-
-const load = () => {
-    try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-        if (Array.isArray(saved) && saved.length > 0) {
-            return saved.map(row => ({ start: row.start || "", end: row.end || "" }));
-        }
-    }
-    catch (error) {
-        // Storage unavailable: start blank
-    }
-    return [emptyRow()];
+// columns of the fields of an interval: start, end and elapsed
+const FIELDS_GRID_STYLE = {
+  gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1fr) 5rem"
 };
 
-const save = () => {
-    try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.rows));
-    }
-    catch (error) {
-        // Ignore
-    }
+// position of the total card when it sticks to the top of the page
+const STICKY_STYLE = {
+  top: "1rem"
 };
 
-const state = { rows: load() };
+// create an empty interval
+const createInterval = () => ({
+  start: "",
+  end: ""
+});
 
 // "HH:MM" -> minutes since 00:00 (null if empty)
-const toMinutes = value => {
-    if (!value) {
-        return null;
+export const toMinutes = value => {
+  if (!value) {
+    return null;
+  }
+  const [hours, minutes] = value.split(":").map(Number);
+  return hours * 60 + minutes;
+};
+
+// minutes elapsed in the interval: null if it is not complete, negative if the end is before the start
+export const getElapsed = interval => {
+  const start = toMinutes(interval.start);
+  const end = toMinutes(interval.end);
+  return start === null || end === null ? null : end - start;
+};
+
+// total of minutes of all the valid intervals
+export const getTotal = intervals => {
+  return intervals.reduce((total, interval) => {
+    const elapsed = getElapsed(interval);
+    return elapsed !== null && elapsed >= 0 ? total + elapsed : total;
+  }, 0);
+};
+
+// 90 -> "1h 30m"
+export const formatDuration = minutes => {
+  return `${Math.floor(minutes / 60)}h ${String(minutes % 60).padStart(2, "0")}m`;
+};
+
+// 90 -> "1.50 h"
+export const formatDecimal = minutes => {
+  const value = (minutes / 60).toLocaleString("en-US", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  });
+  return `${value} h`;
+};
+
+// load the saved intervals (or a single empty interval)
+export const loadIntervals = () => {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+    if (Array.isArray(saved) && saved.length > 0) {
+      return saved.map(item => ({
+        start: item?.start || "",
+        end: item?.end || ""
+      }));
     }
-    const [hours, minutes] = value.split(":").map(Number);
-    return hours * 60 + minutes;
+  } catch (error) {
+    // storage unavailable or invalid data: start blank
+  }
+  return [createInterval()];
 };
 
-const formatDuration = minutes => {
-    const hours = Math.floor(minutes / 60);
-    return `${hours}h ${String(minutes % 60).padStart(2, "0")}m`;
+// save the intervals in the local storage
+export const saveIntervals = intervals => {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(intervals));
+  } catch (error) {
+    // ignore
+  }
 };
+const PlusIcon = () => /*#__PURE__*/_jsx("svg", {
+  className: "w-4 h-4",
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: "2",
+  strokeLinecap: "round",
+  "aria-hidden": "true",
+  children: /*#__PURE__*/_jsx("path", {
+    d: "M12 4L12 20M4 12L20 12"
+  })
+});
+const RemoveIcon = () => /*#__PURE__*/_jsx("svg", {
+  className: "w-4 h-4",
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: "2",
+  strokeLinecap: "round",
+  "aria-hidden": "true",
+  children: /*#__PURE__*/_jsx("path", {
+    d: "M7 16.9L17 7M7 7L17 16.9"
+  })
+});
 
-const formatDecimal = minutes => {
-    const value = (minutes / 60).toLocaleString("en-US", {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2,
+// elapsed time of a single interval
+const Elapsed = ({
+  interval
+}) => {
+  const elapsed = getElapsed(interval);
+  if (elapsed === null) {
+    return /*#__PURE__*/_jsx("span", {
+      className: "text-sm text-muted-foreground",
+      children: "—"
     });
-    return `${value} h`;
-};
-
-// Rebuild the rows (only on add, remove or clear, so typing never loses focus)
-const renderRows = () => {
-    rowsEl.innerHTML = state.rows.map((row, index) => `
-        <div class="w-full grid grid-cols-4 gap-2" data-index="${index}">
-            <input class="rounded-lg p-2 border-1 border-gray-200 bg-white text-sm" type="time" aria-label="Start" data-field="start" value="${row.start}">
-            <input class="rounded-lg p-2 border-1 border-gray-200 bg-white text-sm" type="time" aria-label="End" data-field="end" value="${row.end}">
-            <div class="w-full flex items-center justify-center">
-                <span class="text-sm font-bold" data-result>—</span>
-            </div>
-            <div class="w-full flex items-center justify-end">
-                <button type="button" class="flex p-2 rounded-lg bg-white hover:bg-gray-100" aria-label="Remove interval" data-remove>
-                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                        <path d="M18 6 6 18M6 6l12 12"/>
-                    </svg>
-                </button>
-            </div>
-        </div>
-    `).join("");
-    update();
-};
-
-const update = () => {
-    let total = 0;
-    state.rows.forEach((row, index) => {
-        const result = rowsEl.children[index].querySelector("[data-result]");
-        const start = toMinutes(row.start);
-        const end = toMinutes(row.end);
-        result.className = "result muted";
-        if (start === null || end === null) {
-            result.textContent = "—";
-        }
-        else if (end < start) {
-            result.className = "result error";
-            result.textContent = "End < start";
-        }
-        else {
-            total = total + (end - start);
-            result.className = "result";
-            result.textContent = formatDuration(end - start);
-        }
+  }
+  if (elapsed < 0) {
+    return /*#__PURE__*/_jsx("span", {
+      className: "text-sm font-medium text-destructive",
+      children: "End < start"
     });
-    totalEl.textContent = formatDuration(total);
-    decimalEl.textContent = formatDecimal(total);
-    save();
+  }
+  return /*#__PURE__*/_jsx("span", {
+    className: "text-sm font-bold",
+    children: formatDuration(elapsed)
+  });
+};
+// card to edit a single interval
+const IntervalCard = ({
+  index,
+  interval,
+  inputRef,
+  onChange,
+  onRemove
+}) => {
+  const id = useId();
+  return /*#__PURE__*/_jsxs(Card, {
+    className: "bg-background p-4 gap-3",
+    "data-testid": "lapse:interval",
+    children: [/*#__PURE__*/_jsxs("div", {
+      className: "flex items-center justify-between",
+      children: [/*#__PURE__*/_jsxs("span", {
+        className: "text-sm font-medium text-muted-foreground",
+        children: ["Interval ", index + 1]
+      }), /*#__PURE__*/_jsx(Button, {
+        variant: "secondary",
+        size: "sm",
+        "aria-label": "Remove interval",
+        onClick: onRemove,
+        children: /*#__PURE__*/_jsx(RemoveIcon, {})
+      })]
+    }), /*#__PURE__*/_jsxs("div", {
+      className: "grid gap-3",
+      style: FIELDS_GRID_STYLE,
+      children: [/*#__PURE__*/_jsxs(Field, {
+        children: [/*#__PURE__*/_jsx(FieldLabel, {
+          htmlFor: `${id}-start`,
+          children: "Start"
+        }), /*#__PURE__*/_jsx(Input, {
+          ref: inputRef,
+          id: `${id}-start`,
+          type: "time",
+          value: interval.start,
+          onChange: event => onChange("start", event.target.value)
+        })]
+      }), /*#__PURE__*/_jsxs(Field, {
+        children: [/*#__PURE__*/_jsx(FieldLabel, {
+          htmlFor: `${id}-end`,
+          children: "End"
+        }), /*#__PURE__*/_jsx(Input, {
+          id: `${id}-end`,
+          type: "time",
+          value: interval.end,
+          onChange: event => onChange("end", event.target.value)
+        })]
+      }), /*#__PURE__*/_jsxs(Field, {
+        children: [/*#__PURE__*/_jsx(FieldTitle, {
+          children: "Elapsed"
+        }), /*#__PURE__*/_jsx("div", {
+          className: "flex items-center h-10",
+          "data-testid": "lapse:elapsed",
+          children: /*#__PURE__*/_jsx(Elapsed, {
+            interval: interval
+          })
+        })]
+      })]
+    })]
+  });
 };
 
-rowsEl.addEventListener("input", event => {
-    const field = event.target.dataset.field;
-    if (field) {
-        const index = Number(event.target.closest("[data-index]").dataset.index);
-        state.rows[index][field] = event.target.value;
-        update();
+// @description calculate the time elapsed between two times, across as many intervals as needed
+export const Lapse = () => {
+  const [intervals, setIntervals] = useState(loadIntervals);
+  const lastInputRef = useRef(null);
+  const focusLastInput = useRef(false);
+  const total = getTotal(intervals);
+
+  // save the intervals on every change, and focus the new interval after adding it
+  useEffect(() => {
+    saveIntervals(intervals);
+    if (focusLastInput.current) {
+      focusLastInput.current = false;
+      lastInputRef.current?.focus();
     }
-});
-
-rowsEl.addEventListener("click", event => {
-    const button = event.target.closest("[data-remove]");
-    if (button) {
-        const index = Number(button.closest("[data-index]").dataset.index);
-        state.rows.splice(index, 1);
-        if (state.rows.length === 0) {
-            state.rows.push(emptyRow());
-        }
-        renderRows();
-    }
-});
-
-document.querySelector("#add").addEventListener("click", () => {
-    state.rows.push(emptyRow());
-    renderRows();
-    rowsEl.lastElementChild.querySelector("input").focus();
-});
-
-document.querySelector("#reset").addEventListener("click", () => {
-    state.rows = [emptyRow()];
-    renderRows();
-});
-
-renderRows();
+  }, [intervals]);
+  const handleChange = (index, field, value) => {
+    setIntervals(previous => previous.map((interval, i) => {
+      return i === index ? {
+        ...interval,
+        [field]: value
+      } : interval;
+    }));
+  };
+  const handleRemove = index => {
+    setIntervals(previous => {
+      const next = previous.filter((interval, i) => i !== index);
+      return next.length > 0 ? next : [createInterval()];
+    });
+  };
+  const handleAdd = () => {
+    focusLastInput.current = true;
+    setIntervals(previous => [...previous, createInterval()]);
+  };
+  return /*#__PURE__*/_jsxs("div", {
+    className: "grid grid-cols-1 lg:grid-cols-3 gap-4 items-start",
+    children: [/*#__PURE__*/_jsxs("div", {
+      className: "lg:col-span-2 flex flex-col gap-4",
+      children: [intervals.map((interval, index) => /*#__PURE__*/_jsx(IntervalCard, {
+        index: index,
+        interval: interval,
+        inputRef: index === intervals.length - 1 ? lastInputRef : undefined,
+        onChange: (field, value) => handleChange(index, field, value),
+        onRemove: () => handleRemove(index)
+      }, index)), /*#__PURE__*/_jsx("div", {
+        className: "flex",
+        children: /*#__PURE__*/_jsxs(Button, {
+          onClick: handleAdd,
+          children: [/*#__PURE__*/_jsx(PlusIcon, {}), /*#__PURE__*/_jsx("span", {
+            children: "Add interval"
+          })]
+        })
+      })]
+    }), /*#__PURE__*/_jsxs(Card, {
+      className: "bg-background lg:sticky",
+      style: STICKY_STYLE,
+      children: [/*#__PURE__*/_jsxs("div", {
+        className: "flex flex-col gap-1",
+        children: [/*#__PURE__*/_jsx("span", {
+          className: "text-sm font-medium text-muted-foreground",
+          children: "Total"
+        }), /*#__PURE__*/_jsxs("div", {
+          style: {
+            fontVariantNumeric: "tabular-nums"
+          },
+          children: [/*#__PURE__*/_jsx("div", {
+            className: "text-4xl font-bold",
+            "data-testid": "lapse:total",
+            children: formatDuration(total)
+          }), /*#__PURE__*/_jsx("div", {
+            className: "text-sm text-muted-foreground",
+            "data-testid": "lapse:decimal",
+            children: formatDecimal(total)
+          })]
+        })]
+      }), /*#__PURE__*/_jsxs("div", {
+        className: "text-sm text-muted-foreground",
+        children: [intervals.length, " ", intervals.length === 1 ? "interval" : "intervals"]
+      }), /*#__PURE__*/_jsx(Button, {
+        variant: "secondary",
+        onClick: () => setIntervals([createInterval()]),
+        children: "Clear"
+      })]
+    })]
+  });
+};
+export default Lapse;
