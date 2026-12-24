@@ -5,8 +5,8 @@
     <!--
         josemi.xyz v0.0.0
         Repository: https://github.com/jmjuanes/josemi
-        Latest commit: f6543ce4f9746992f06abfeed1ef88e5f0fa7f47
-        Build date: Wednesday, December 23, 2026 at 4:27:55 PM GMT+1
+        Latest commit: 3178fd2214e501e720bdcf1cde1e9b1568c05abc
+        Build date: Thursday, December 24, 2026 at 7:43:58 PM GMT+1
     -->
     <meta charSet="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, user-scalable=no">
@@ -21,6 +21,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@100..900&display=swap">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&display=swap">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@100..900&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+10&display=swap">
     <link rel="stylesheet" href="/vendor/highlight.css">
     <link rel="stylesheet" href="/vendor/low.css">
     <link rel="stylesheet" href="/css/polar.css">
@@ -710,6 +711,74 @@
 </div>
 
 </footer>
+
+    <!-- static winter landscape. The only animation is the snow: two layers that move down exactly the height of their pattern -->
+<div class="w-full overflow-hidden" style="height:132px;">
+    <svg viewBox="0 0 640 44" width="100%" height="100%" preserveAspectRatio="xMidYMax slice" shape-rendering="crispEdges" class="block" aria-hidden="true">
+        <style>
+            @media (prefers-reduced-motion: no-preference) {
+                [data-snow] { animation: snow 9s steps(44) infinite; }
+                [data-snow="slow"] { animation-duration: 14s; }
+            }
+            @keyframes snow { to { transform: translateY(44px); } }
+        </style>
+        <defs>
+            <pattern id="snow-fast" width="160" height="44" patternUnits="userSpaceOnUse"><path style="fill:var(--polar-mist-1)" d="M0 40h1v1h-1zM46 9h1v1h-1zM116 23h1v1h-1zM52 33h1v1h-1zM120 23h1v1h-1zM109 27h1v1h-1zM130 10h1v1h-1zM59 31h1v1h-1zM111 2h1v1h-1zM109 20h1v1h-1zM147 35h1v1h-1zM19 22h1v1h-1zM147 30h1v1h-1zM103 25h1v1h-1z" /></pattern>
+            <pattern id="snow-slow" width="160" height="44" patternUnits="userSpaceOnUse"><path style="fill:var(--polar-mist-1)" d="M145 39h1v1h-1zM59 14h1v1h-1zM133 14h1v1h-1zM24 13h1v1h-1zM68 12h1v1h-1zM149 24h1v1h-1zM116 38h1v1h-1zM9 12h1v1h-1zM89 22h1v1h-1zM67 8h1v1h-1zM145 2h1v1h-1zM58 15h1v1h-1z" /></pattern>
+            <g id="pine">
+                <path style="fill:var(--polar-mist-1)" d="M5 0h1v1h-1zM4 1h3v1h-3zM5 2h1v1h-1zM2 4h1v1h-1zM7 4h2v1h-2zM3 5h1v1h-1zM1 7h1v1h-1zM8 7h2v1h-2zM2 8h2v1h-2zM7 8h1v1h-1zM0 10h1v1h-1zM10 10h1v1h-1zM0 11h4v1h-4zM7 11h4v1h-4z" />
+                <path style="fill:var(--polar-accent-green)" d="M4 2h1v1h-1zM6 2h1v1h-1zM3 3h5v1h-5zM3 4h4v1h-4zM4 5h4v1h-4zM2 6h7v1h-7zM2 7h6v1h-6zM4 8h3v1h-3zM8 8h1v1h-1zM1 9h9v2h-9zM4 11h3v1h-3z" />
+                <path style="fill:var(--polar-dark-4)" d="M4 12h3v2h-3z" />
+            </g>
+            <g id="big-pine">
+                <path style="fill:var(--polar-mist-1)" d="M7 0h1v1h-1zM6 1h3v1h-3zM7 2h1v1h-1zM4 4h1v1h-1zM9 4h2v1h-2zM5 5h1v1h-1zM2 8h1v1h-1zM11 8h2v1h-2zM2 9h3v1h-3zM9 9h3v1h-3zM1 13h1v1h-1zM12 13h2v1h-2zM1 14h3v1h-3zM10 14h3v1h-3zM0 17h1v1h-1zM14 17h1v1h-1zM0 18h4v1h-4zM10 18h5v1h-5z" />
+                <path style="fill:var(--polar-accent-green)" d="M6 2h1v1h-1zM8 2h1v1h-1zM5 3h5v1h-5zM5 4h4v1h-4zM6 5h4v1h-4zM4 6h7v1h-7zM3 7h9v1h-9zM3 8h8v1h-8zM5 9h4v1h-4zM4 10h7v1h-7zM3 11h9v1h-9zM2 12h11v1h-11zM2 13h10v1h-10zM4 14h6v1h-6zM3 15h9v1h-9zM2 16h11v1h-11zM1 17h13v1h-13zM4 18h6v1h-6z" />
+                <path style="fill:var(--polar-dark-4)" d="M6 19h3v2h-3z" />
+            </g>
+            <g id="snowman">
+                <path style="fill:var(--polar-dark-1)" d="M3 0h4v2h-4zM1 2h8v1h-8zM3 4h1v1h-1zM6 4h1v1h-1zM4 9h1v1h-1zM4 11h1v1h-1z" />
+                <path style="fill:var(--polar-mist-3)" d="M2 3h5v1h-5zM2 4h1v1h-1zM4 4h2v1h-2zM2 5h3v1h-3zM2 6h5v1h-5zM1 8h5v1h-5zM7 8h1v1h-1zM0 9h4v1h-4zM5 9h1v1h-1zM7 9h2v1h-2zM0 10h9v1h-9zM0 11h4v1h-4zM5 11h4v1h-4zM0 12h8v1h-8zM1 13h5v1h-5z" />
+                <path style="fill:var(--polar-mist-1)" d="M7 3h1v2h-1zM7 6h1v1h-1zM8 8h1v1h-1zM9 9h1v3h-1zM8 12h2v1h-2zM6 13h3v1h-3z" />
+                <path style="fill:var(--polar-accent-orange)" d="M5 5h3v1h-3z" />
+                <path style="fill:var(--polar-accent-red)" d="M2 7h6v1h-6zM6 8h1v2h-1z" />
+            </g>
+            <g id="gift">
+                <path style="fill:var(--polar-accent-yellow)" d="M4 0h2v1h-2zM7 0h2v1h-2zM5 1h3v1h-3zM6 2h1v4h-1zM1 6h11v1h-11zM6 7h1v3h-1z" />
+                <path style="fill:var(--polar-accent-red)" d="M0 2h6v2h-6zM7 2h6v2h-6zM1 4h5v2h-5zM7 4h5v2h-5zM1 7h5v3h-5zM7 7h5v3h-5z" />
+            </g>
+            <g id="small-gift">
+                <path style="fill:var(--polar-accent-yellow)" d="M2 0h1v1h-1zM4 0h1v1h-1zM3 1h1v3h-1zM0 4h7v1h-7zM3 5h1v2h-1z" />
+                <path style="fill:var(--polar-accent-purple)" d="M0 2h3v2h-3zM4 2h3v2h-3zM0 5h3v2h-3zM4 5h3v2h-3z" />
+            </g>
+        </defs>
+        <!-- hills, snow and ground -->
+        <path style="fill:var(--polar-mist-2)" d="M0 39V30h2V29h3V28h4V27h4V26h4V25h5V24h9V23h9V24h10V25h7V26h6V27h6V28h9V29h27V28h26V29h8V30h5V31h5V32h4V33h4V34h4V35h5V36h5V37h7V38h15V37h7V36h5V35h4V34h4V33h3V32h4V31h3V30h4V29h4V28h5V27h7V26h23V27h12V28h27V27h10V26h9V25h23V26h6V27h5V28h4V29h4V30h3V31h4V32h3V33h3V34h4V35h4V36h5V37h9V38h9V37h9V36h6V35h4V34h5V33h5V32h5V31h6V30h9V29h20V30h28V29h9V28h6V27h5V26h5V25h5V24h7V23h22V24h6V25h4V26h4V27h4V28h3V29h3V30h4V31h3V32h4V33h4V34h5V35h8V36h14V35h8V39z" />
+        <rect data-snow="slow" y="-44" width="640" height="88" fill="url(#snow-slow)" />
+        <rect data-snow="fast" y="-44" width="640" height="88" fill="url(#snow-fast)" />
+        <path style="fill:var(--polar-mist-1)" d="M0 39h640v5h-640z" />
+        <!-- pines, snowmen and gifts -->
+        <use href="#big-pine" x="14" y="19" />
+        <use href="#pine" x="31" y="26" />
+        <use href="#small-gift" x="74" y="33" />
+        <use href="#pine" x="118" y="26" />
+        <use href="#snowman" x="150" y="26" />
+        <use href="#big-pine" x="186" y="19" />
+        <use href="#pine" x="203" y="26" />
+        <use href="#gift" x="238" y="30" />
+        <use href="#pine" x="268" y="26" />
+        <use href="#snowman" x="300" y="26" />
+        <use href="#small-gift" x="328" y="33" />
+        <use href="#big-pine" x="356" y="19" />
+        <use href="#pine" x="373" y="26" />
+        <use href="#pine" x="418" y="26" />
+        <use href="#gift" x="446" y="30" />
+        <use href="#big-pine" x="486" y="19" />
+        <use href="#pine" x="522" y="26" />
+        <use href="#snowman" x="556" y="26" />
+        <use href="#big-pine" x="600" y="19" />
+        <use href="#pine" x="617" y="26" />
+    </svg>
+</div>
 
 </body>
 </html>
